@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>みんなの推し活資産管理システム</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8b5cf6',
+                        secondary: '#d946ef',
+                        light: '#f3e8ff'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <header class="bg-gradient-to-r from-primary to-secondary text-white p-6 shadow-sm text-center">
+        <div class="container mx-auto">
+            <h1 class="text-2xl md:text-3xl font-bold tracking-wider flex items-center justify-center gap-2">
+                ✨ 推し活資産管理システム ✨
+            </h1>
+            <p class="text-xs md:text-sm opacity-95 mt-1 tracking-wide">
+                すべての推しへの愛を、安全でサステナブルに管理する
+            </p>
+        </div>
+    </header>
+
+    <section class="container mx-auto px-6 pt-6">
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">🔍 キーワード検索</label>
+                <input type="text" id="keywordSearch" class="w-full p-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm transition" placeholder="グッズ名や場所を入力">
+            </div>
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">🎭 界隈・グループで絞り込み</label>
+                <select id="groupFilter" class="w-full p-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm bg-white transition">
+                    <option value="ALL">すべての界隈</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">📂 カテゴリ絞り込み</label>
+                <select id="categoryFilter" class="w-full p-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm bg-white transition">
+                    <option value="ALL">すべて表示</option>
+                    <option value="アクリルスタンド">アクリルスタンド</option>
+                    <option value="生写真">生写真</option>
+                    <option value="缶バッジ">缶バッジ</option>
+                    <option value="タオル">タオル</option>
+                    <option value="服飾・Tシャツ">服飾・Tシャツ</option>
+                    <option value="CD/Blu-ray">CD/Blu-ray</option>
+                    <option value="その他グッズ">その他グッズ</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <main class="container mx-auto p-6 grid grid-cols-1 lg:grid-cols-3 gap-8 flex-1">
+        
+        <div class="lg:col-span-1">
+            <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-200 sticky top-6">
+                <div class="flex items-center justify-between border-b pb-2 mb-4">
+                    <h2 id="formTitle" class="text-xl font-bold text-slate-700">📋 資産新規登録</h2>
+                    <button type="button" id="cancelEditBtn" class="hidden text-xs bg-slate-200 text-slate-600 px-2 py-1 rounded-md hover:bg-slate-300">編集キャンセル</button>
+                </div>
+                <form id="assetForm" enctype="multipart/form-data" class="space-y-4">
+                    <input type="hidden" name="edit_asset_id" id="editAssetId" value="">
+
+                    <div>
+                        <label class="block text-sm font-bold mb-1 text-slate-700">グループ・界隈名 *</label>
+                        <input type="text" name="group" id="groupInput" required class="w-full p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary outline-none transition" placeholder="例: ○○プロジェクト、××坂46">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-1 text-slate-700">メンバー・推し名 *</label>
+                        <input type="text" name="member_name" id="memberInput" required class="w-full p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary outline-none transition" placeholder="例: 推しの名前を入力">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-1 text-slate-700">グッズ名 *</label>
+                        <input type="text" name="item_name" id="itemNameInput" required class="w-full p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary outline-none transition" placeholder="例: ライブ アクリルスタンド">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-1 text-slate-700">カテゴリ *</label>
+                        <select name="category" id="categorySelect" class="w-full p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary outline-none bg-white transition">
+                            <option value="アクリルスタンド">アクリルスタンド</option>
+                            <option value="生写真">生写真</option>
+                            <option value="缶バッジ">缶バッジ</option>
+                            <option value="タオル">タオル</option>
+                            <option value="服飾・Tシャツ">服飾・Tシャツ</option>
+                            <option value="CD/Blu-ray">CD/Blu-ray</option>
+                            <option value="その他グッズ">その他グッズ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-1 text-slate-700">ステータス *</label>
+                        <select name="status" id="statusSelect" class="w-full p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary outline-none bg-white transition">
+                            <option value="自室で展示中">自室で展示中 (プライマリ環境)</option>
+                            <option value="保管中">保管中 (アーカイブ環境)</option>
+                            <option value="未開封">未開封 (ストック環境)</option>
+                            <option value="遠征用">遠征用 (モバイル環境)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-1 text-slate-700">保管ロケーション *</label>
+                        <input type="text" name="location" id="locationInput" required class="w-full p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary outline-none transition" placeholder="例: デスクの上">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-1 text-slate-700">グッズ写真添付</label>
+                        <div class="flex items-center justify-between border border-slate-300 rounded-xl overflow-hidden bg-white">
+                            <input type="file" name="photo" id="photoInput" accept="image/*" class="hidden">
+                            <span id="fileNameDisplay" class="text-sm text-slate-400 px-3 truncate">ファイルを選択してください</span>
+                            <button type="button" onclick="document.getElementById('photoInput').click()" class="bg-primary hover:bg-secondary text-white px-4 py-2.5 text-sm font-bold transition">
+                                アップロード
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" id="submitBtn" class="w-full bg-gradient-to-r from-primary to-secondary text-white p-3 rounded-xl font-bold shadow-md hover:shadow-lg hover:opacity-95 transition tracking-wider mt-2">
+                        資産を台帳に反映（登録）
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-4">
+            <h2 class="text-xl font-bold text-slate-700 flex items-center gap-2">
+                📦 登録済み資産一覧
+                <span id="assetCount" class="text-sm bg-light text-primary px-3 py-1 rounded-full font-bold">0 件の資産</span>
+            </h2>
+            
+            <div id="assetGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </div>
+
+    </main>
+
+    <div id="imageModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 cursor-zoom-out">
+        <div class="max-w-[90vw] max-h-[90vh] relative">
+            <img id="modalImage" src="" alt="全画面表示" class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl border border-white/10">
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

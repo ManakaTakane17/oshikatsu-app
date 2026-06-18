@@ -1,0 +1,15 @@
+[
+  {
+    "asset_id": "GDS-0001",
+    "member_name": "小坂菜緒",
+    "item_name": "黒ドレス衣装　小坂菜緒",
+    "category": "アクリルスタンド",
+    "status": "日向坂46展示中",
+    "location": "デスクの上",
+    "photo_path": "/static/item_photos/GDS-0001.jpg",
+    "meta_data": {
+      "created_at": "2026-05-30 17:47:43",
+      "updated_at": "2026-05-30 18:01:22"
+    }
+  }
+]
